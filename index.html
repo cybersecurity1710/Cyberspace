@@ -1,0 +1,585 @@
+<div class="website">
+  <!-- SCROLL PROGRESS BAR -->
+  <div id="sdivcrollProgress"></div>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="logo">🛡️ CyberSafe</div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#threats">Threats</a>
+      <a href="#safety">Safety Tips</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#contact">Contact</a>
+
+      <a href="#dashboard">Dashboard</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#faq">FAQ</a>
+      <a href="#cyber-news">Cyber News</a>
+      <a href="#daily-tips">Daily Tips</a>
+
+    </nav>
+
+    <button id="themeToggle" onclick="toggleTheme()">
+      ☀️ Light Mode
+    </button>
+</header>
+
+  <!-- SEARCH BAR -->
+
+  <div class="search-area">
+
+    <h2>Explore CyberSafe</h2>
+
+    <p>Search for cybersecurity topics</p>
+
+    <div class="search-box">
+
+      <input type="text" id="searchInput" placeholder="Search phishing, malware, safety...">
+
+      <button onclick="searchWebsite()">Search</button>
+
+    </div>
+
+    <p id="searchResult"></p>
+
+  </div>
+<!-- SECURITY DASHBOARD -->
+  <section id="dashboard" class="section">
+    <h2>CyberSafe Dashboard 📊</h2>
+    <p>Your cybersecurity learning overview</p>
+
+    <div class="dashboard-container">
+
+      <div class="dashboard-card">
+        <h3 id="tipCount">10</h3>
+        <p>Security Tips</p>
+      </div>
+
+      <div class="dashboard-card">
+        <h3 id="threatCount">3</h3>
+        <p>Cyber Threats</p>
+      </div>
+
+      <div class="dashboard-card">
+        <h3 id="quizCount">4</h3>
+        <p>Quiz Questions</p>
+      </div>
+
+    </div>
+  </section>
+<!-- Home Section -->
+
+  <section id="home" class="hero">
+    <p class="tagline">🛡️ YOUR DIGITAL SAFETY STARTS HERE</p>
+
+    <h1>Protect Your Digital World</h1>
+
+    <h2 class="typing-text">
+      Learn. Detect. Protect.
+    </h2>
+
+    <p>
+      Explore cybersecurity, understand online threats,
+      and build safer digital habits.
+    </p>
+
+    <a href="#about" class="main-button">
+      Explore CyberSafe →
+    </a>
+  </section>
+<!-- About Section -->
+  <section id="about" class="section">
+
+    <h2>About CyberSafe</h2>
+
+    <p>
+      CyberSafe is a cybersecurity awareness platform
+      designed to educate people about online security,
+      digital privacy, and cyber threats.
+    </p>
+
+  </section>
+  <!-- Threats Section -->
+  <section id="threats" class="section">
+
+    <h2>Common Cyber Threats</h2>
+
+    <div class="card-container">
+
+      <div class="info-card">
+        <h3>🎣 Phishing</h3>
+        <p>Learn how fake messages and websites
+          trick people into sharing information.</p>
+      </div>
+
+      <div class="info-card">
+        <h3>🦠 Malware</h3>
+        <p>Understand harmful software and
+          how it can affect devices.</p>
+      </div>
+
+      <div class="info-card">
+        <h3>🔒 Ransomware</h3>
+        <p>Learn about cyber threats that
+          lock access to personal files.</p>
+      </div>
+
+    </div>
+
+  </section>
+<!-- Safety Tips Section -->
+  <section id="safety" class="section">
+
+    <h2>Online Safety Tips</h2>
+
+    <div class="info-card">
+      <p>✔ Use strong and unique passwords.</p>
+      <p>✔ Enable two-factor authentication.</p>
+      <p>✔ Avoid suspicious links.</p>
+      <p>✔ Keep your software updated.</p>
+      <p>✔ Never share OTPs with anyone.</p>
+    </div>
+
+    <div class="password-checker">
+      <h2>Password Strength Checker 🔐</h2>
+      <p>Try a made-up password to check its strength.</p>
+
+      <input type="password" id="passwordInput" placeholder="Enter a sample password">
+
+      <button onclick="checkPasswordStrength()">
+        Check Strength
+      </button>
+
+      <h3 id="strengthResult"></h3>
+      <p id="strengthAdvice"></p>
+    </div>
+  </section>
+<!-- Quiz Section -->
+  <section id="quiz" class="section">
+
+    <h2>Cybersecurity Quiz</h2>
+
+    <p>Test your cybersecurity knowledge!</p>
+
+    <div class="quiz-box">
+
+      <h3 id="question">What is phishing?</h3>
+
+      <div id="answers">
+
+        <button onclick="checkAnswer(0)">A. Playing games</button>
+
+        <button onclick="checkAnswer(1)">B. Fake messages</button>
+
+        <button onclick="checkAnswer(2)">C. Watching movies</button>
+
+      </div>
+
+      <h3 id="quizResult"></h3>
+
+      <button id="nextQuestion" onclick="nextQuestion()">
+        Next Question →
+      </button>
+
+      <p id="quizScore">Score: 0</p>
+
+    </div>
+
+  </section>
+ <!-- DAILY CYBERSECURITY TIP -->
+  <section id="daily-tips" class="section">
+    <h2>Cybersecurity Tip of the Day 💡</h2>
+    <div class="info-card tip-box">
+      <p id="dailyTip">
+        Click the button to discover a safety tip!
+      </p>
+      <button onclick="generateTip()">Show Another Tip</button>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <h2>Contact CyberSafe 📩</h2>
+    <p>Have a question about cybersecurity? Send us a message.</p>
+
+    <form id="contactForm" class="contact-form">
+      <input type="text" id="contactName" placeholder="Your Name" required>
+
+      <input type="email" id="contactEmail" placeholder="Your Email" required>
+
+      <textarea id="contactMessage" placeholder="Write your message..." required></textarea>
+
+      <button type="submit">Submit Message</button>
+      <p id="formResult"></p>
+    </form>
+  </section>
+<!-- Footer -->
+  <footer>
+    <p>© 2026 CyberSafe. Educational Project.</p>
+    <p>Stay Alert. Stay Secure. 🔐</p>
+  </footer>
+
+  <!-- BACK TO TOP BUTTON -->
+  <button id="backToTop" onclick="scrollToTop()">
+    ↑ Back to Top
+  </button>
+  <! -- CYBERSECURITY LEARNING ROADMAP -->
+    <section id="roadmap" class="section">
+      <h2>Cybersecurity Learning Roadmap
+
+      </h2>
+
+      <p>Follow these stages to build your cybersecurity knowledge.</p>
+
+      <div class="roadmap-container">
+
+        and
+
+        <div class="roadmap-card">
+
+          <span>01</span>
+
+          <h3>Computer Fundamentals</h3>
+          <p>Understand hardware, software operating systems.</p>
+
+        </div>
+
+        <div class="roadmap-card">
+
+          <span>02</span>
+
+          <h3>Networking Basics</h3>
+     </div>
+
+        <div class="roadmap-card"> <span>03</span>
+          <h3>Cybersecurity Fundamentals</ h3>
+
+            <p>Explore encryption, authentication and online threats.</p>
+
+        </div>
+
+        <div class="roadmap-card">
+
+          <span>04</span>
+
+          <h3>Ethical Hacking Concepts</h3>
+          <p>Learn security testing
+
+            principles in authorized practiceenvironments.</p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- CYBERSAFE FAQ -->
+    <section id="faq" class="section">
+      <h2>Frequently Asked Questions ❓</h2>
+      <p>Learn the answers to common cybersecurity questions.</p>
+
+      <div class="faq-container">
+
+        <details class="faq-item">
+          <summary>What is cybersecurity?</summary>
+ <p>Cybersecurity protects computers, networks and personal information from digital threats.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>What is phishing?</summary>
+          <p>Phishing is a scam where attackers use fake messages or websites to trick people.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Why are strong passwords important?</summary>
+          <p>Strong, unique passwords help protect your online accounts.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>What is two-factor authentication?</summary>
+          <p>It adds another verification step when logging into an account.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How can I stay safe online?</summary>
+          <p>Use unique passwords, enable two-factor authentication and avoid suspicious links.</p>
+        </details>
+
+      </div>
+    </section>
+
+    <!-- CYBERSECURITY NEWS -->
+    <section id="cyber-news" class="section">
+      <h2>Cybersecurity News & Updates 📰</h2>
+      <p>Explore important cybersecurity awareness topics.
+</p>
+
+      <div class="news-container">
+topics.</p>
+        <div class="news-card">
+          <span class="news-tag">AWARENESS</span>
+          <h3>Understanding Online Scams</h3>
+          <p>Learn how to recognise suspicious messages, fake offers and misleading websites.</p>
+        </div>
+
+        <div class="news-card">
+          <span class="news-tag">PRIVACY</span>
+          <h3>Protecting Digital Privacy</h3>
+          <p>Discover how privacy settings and careful sharing help protect personal information.</p>
+        </div>
+
+        <div class="news-card">
+          <span class="news-tag">SECURITY</span>
+          <h3>Why Software Updates Matter</h3>
+          <p>Understand how updates help fix security weaknesses and improve device protection.</p>
+        </div>
+
+      </div>
+    </section>
+<!-- CYBERSAFE LOADING SCREEN -->
+<div id="loadingScreen">
+  <div class="loader-shield">🛡️</div>
+  <h2>CyberSafe</h2>
+  <p>Securing Your Digital World...</p>
+  <div class="loader-bar"></div>
+</div>
+<!-- CYBERSAFE ACHIEVEMENT BADGES -->
+
+<section id="achievements" class="section">
+
+  <h2>🏆 CyberSafe Achievements</h2>
+  <p>Explore your cybersecurity learning badges!</p>
+
+  <div class="achievement-container">
+
+    <div class="achievement-card">
+      <div class="badge-icon">🛡️</div>
+      <h3>Cyber Beginner</h3>
+      <p>Start your cybersecurity learning journey.</p>
+    </div>
+
+    <div class="achievement-card">
+      <div class="badge-icon">🔐</div>
+      <h3>Password Protector</h3>
+      <p>Learn how to create stronger passwords.</p>
+    </div>
+
+    <div class="achievement-card">
+      <div class="badge-icon">🎣</div>
+      <h3>Phishing Detective</h3>
+      <p>Learn to recognize suspicious messages.</p>
+    </div>
+
+    <div class="achievement-card">
+      <div class="badge-icon">🌐</div>
+      <h3>Digital Safety Expert</h3>
+      <p>Discover safer online habits.</p>
+    </div>
+
+  </div>
+</section>
+ <!-- LEARNING PROGRESS TRACKER -->
+
+<section id="progress" class="section">
+
+  <h2>📊 My Learning Progress</h2>
+  <p>Track your cybersecurity learning journey.</p>
+
+  <div class="progress-card">
+
+    <h3>Overall Progress</h3>
+
+    <div class="progress-info">
+      <span>Completed Activities</span>
+      <span id="progressPercent">0%</span>
+    </div>
+
+    <div class="progress-track">
+      <div id="progressBar"></div>
+    </div>
+
+    <p id="activityCount">0 of 4 activities completed</p>
+
+    <div class="progress-activities">
+      <label><input type="checkbox" class="progress-check"> Learn Cyber Threats</label>
+      <label><input type="checkbox" class="progress-check"> Read Safety Tips</label>
+      <label><input type="checkbox" class="progress-check"> Complete Quiz</label>
+      <label><input type="checkbox" class="progress-check"> Explore Roadmap</label>
+    </div>
+
+  </div>
+</section>
+<!-- CYBERSAFE CERTIFICATE -->
+
+<section id="certificate" class="section">
+
+  <h2>🏆 Your CyberSafe Certificate</h2>
+
+  <div class="certificate-card">
+
+    <div class="certificate-icon">🛡️</div>
+
+    <h2>Certificate of Completion</h2>
+
+    <p>This certificate is awarded to</p>
+
+    <input
+      type="text"
+      id="learnerName"
+      placeholder="Enter your name"
+    >
+
+    <h3>CyberSafe Learner</h3>
+    <p id="certificateDate"></p>
+    <p id="certificateID"></p>
+    <div class="certificate-signature">
+      <div class="certificate-seal">
+  🏅
+  <span>COMPLETED</span>
+</div>
+  <div>
+    <h4>CyberSafe Team</h4>
+    <p>Digital Safety Education</p>
+    <hr>
+    <small>Authorized Signature</small>
+  </div>
+</div>
+
+    <p>
+      For completing the CyberSafe digital
+      safety learning activities.
+</p>
+
+    <button id="unlockCertificate" disabled>
+      🔒 Complete All Activities
+    </button>
+
+    <p id="certificateMessage"></p>
+    <button id="printCertificate" onclick="printCertificate()">
+  🖨️ Print / Save as PDF
+</button>
+
+  </div>
+
+</section>
+  <!-- CERTIFICATE VERIFICATION -->
+
+<section id="verify-certificate">
+  <h2>🔎 Certificate Verification</h2>
+
+  <p>Enter your CyberSafe Certificate ID below.</p>
+
+  <div class="verification-card">
+    <input
+      type="text"
+      id="verifyCertificateID"
+      placeholder="Example: CS-A82K9P4Q"
+    >
+
+    <button onclick="verifyCertificate()">
+      Verify Certificate
+    </button>
+
+    <p id="verificationResult"></p>
+  </div>
+</section>
+  <!-- CYBERSAFE ADMIN DASHBOARD -->
+
+<section id="admin-dashboard">
+
+  <h2>📊 Admin Dashboard</h2>
+
+  <p>CyberSafe Website Statistics</p>
+<!-- CERTIFICATE VERIFICATION -->
+
+<section id="verify-certificate">
+  <h2>🔎 Certificate Verification</h2>
+
+  <p>Enter your CyberSafe Certificate ID below.</p>
+
+  <div class="verification-card">
+    <input
+      type="text"
+      id="verifyCertificateID"
+      placeholder="Example: CS-A82K9P4Q"
+    >
+
+    <button onclick="verifyCertificate()">
+      Verify Certificate
+    </button>
+
+    <p id="verificationResult"></p>
+  </div>
+</section>
+  <!-- CYBERSAFE ADMIN DASHBOARD -->
+
+<section id="admin-dashboard">
+
+  <h2>📊 Admin Dashboard</h2>
+
+  <p>CyberSafe Website Statistics</p>
+ <!-- WEBSITE VISITOR STATISTICS -->
+
+<div class="visitor-stats">
+
+  <div class="visitor-card">
+    <h3>👥</h3>
+    <h2 id="totalVisitors">0</h2>
+    <p>Total Website Visits</p>
+  </div>
+
+  <div class="visitor-card">
+    <h3>📅</h3>
+    <h2 id="todayVisitors">0</h2>
+    <p>Visits Today</p>
+  </div>
+
+  <div class="visitor-card">
+    <h3>🔄</h3>
+    <h2 id="returnVisitors">0</h2>
+    <p>Returning Visits</p>
+  </div>
+
+</div>
+
+  <div class="admin-stats">
+
+    <div class="admin-stat-card">
+      <h3>🏆</h3>
+      <h2 id="totalCertificates">0</h2>
+      <p>Certificates Generated</p>
+    </div>
+
+    <div class="admin-stat-card">
+      <h3>🔎</h3>
+      <h2 id="totalVerifications">0</h2>
+      <p>Verification Attempts</p>
+    </div>
+
+    <div class="admin-stat-card">
+      <h3>✅</h3>
+      <h2 id="successfulVerifications">0</h2>
+      <p>Successful Checks</p>
+   </div>
+
+    <div class="admin-stat-card">
+      <h3>❌</h3>
+      <h2 id="failedVerifications">0</h2>
+      <p>Failed Checks</p>
+    </div>
+
+  </div>
+<!-- RECENT ACTIVITY HISTORY -->
+
+<div class="activity-history">
+
+  <h3>📋 Recent Activity</h3>
+
+  <ul id="activityList">
+    <li>No activities recorded yet.</li>
+  </ul>
+
+</div>
+</section>
+</div>
